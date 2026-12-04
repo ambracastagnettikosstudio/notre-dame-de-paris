@@ -22,8 +22,6 @@ a{color:inherit}
 
 /* NAV */
 nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:10;display:flex;justify-content:center;align-items:center;gap:clamp(1rem,4vw,4rem);padding:0 1.5rem;background:rgba(242,235,224,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
-.nav-logo{position:absolute;left:clamp(1rem,2.5vw,2rem);top:50%;transform:translateY(-50%);display:block;line-height:0;border:0!important;padding:0!important}
-.nav-logo img{height:40px;width:auto;display:block;filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
 nav a{font-size:clamp(.7rem,1vw,.9rem);font-weight:800;text-decoration:none;letter-spacing:-.01em;padding:.2rem 0;border-bottom:2px solid transparent}
 nav a:hover,nav a.on{border-bottom-color:var(--ink)}
 
@@ -37,7 +35,8 @@ h2{font-family:var(--outline);font-stretch:125%;font-weight:500;overflow-wrap:an
 #top{min-height:100vh;justify-content:center;align-items:center;text-align:center;padding:var(--nav-h) 1.5rem;background:url(bg-cover.jpg) center 62%/cover,linear-gradient(160deg,#dcdcdf,#a89d90 60%,#7d725f)}
 #top h1{font-size:clamp(2rem,5.6vw,6rem);font-stretch:120%;font-weight:800;line-height:1.02;letter-spacing:-.025em;text-transform:uppercase;width:100%;text-align:center;margin:0 auto}
 #top p{font-size:clamp(1.7rem,4vw,3.8rem);font-stretch:120%;font-style:italic;font-weight:800;line-height:1.02;margin-top:3.5rem;letter-spacing:-.02em}
-.contacts{position:absolute;left:clamp(1.25rem,6vw,6rem);bottom:2rem;color:#fff;font-size:1rem;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.contacts{position:absolute;left:clamp(1.25rem,6vw,6rem);bottom:2rem;color:#fff;font-size:1rem;text-shadow:0 1px 8px rgba(0,0,0,.45);display:flex;gap:1.5rem;flex-wrap:wrap}
+.contacts a{text-decoration:none;border-bottom:1.5px solid #fff}
 
 /* OVERVIEW */
 #overview{background:url(bg-overview.jpg) center/cover,linear-gradient(180deg,#b7a592,#8c7c69)}
@@ -57,9 +56,8 @@ h2{font-family:var(--outline);font-stretch:125%;font-weight:500;overflow-wrap:an
 .sound-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,7rem);align-items:center}
 .sound-text{text-align:left;font-size:clamp(1.1rem,1.45vw,1.4rem);line-height:1.6;display:grid;gap:1.9rem}
 .sound-photo img{width:100%;height:auto;display:block;box-shadow:0 24px 70px rgba(0,0,0,.5)}
-.listen{display:grid;gap:1.5rem;justify-content:start;margin-top:3.5rem;font-size:1.4rem}
-.listen a{display:flex;align-items:center;gap:1rem}
-.listen svg{width:52px;height:52px;flex:none}
+.listen{display:grid;gap:1.2rem;justify-content:start;margin-top:2rem;font-size:1.3rem}
+.listen a{text-decoration:none;border-bottom:2px solid #fff;width:fit-content}
 
 /* DOCUMENTATION */
 #documentation{background:url(bg-documentation.jpg) center/cover,linear-gradient(180deg,#e9a77a,#e6c9aa)}
@@ -69,11 +67,12 @@ h2{font-family:var(--outline);font-stretch:125%;font-weight:500;overflow-wrap:an
 .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:clamp(280px,calc(100vh - 320px),820px);height:clamp(280px,calc(100svh - 320px),820px)}
 .gallery::-webkit-scrollbar{display:none}
 .gallery>*{flex:0 0 100%;scroll-snap-align:center;height:100%}
-.gallery img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
-.ph{display:grid;place-items:center;text-align:center;padding:2rem;font-size:1rem}
+.gallery img{width:100%;height:100%;object-fit:contain;display:block}
 .ctrl{display:flex;justify-content:center;align-items:center;gap:1.5rem;margin-top:1.5rem}
 .ctrl button{background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:.5rem 1.1rem;font:800 .95rem/1 var(--display);cursor:pointer}
 .ctrl button:hover{background:var(--ink);color:var(--paper)}
+.video{margin-top:3rem;aspect-ratio:16/9;border:3px solid var(--ink);background:#000}
+.video iframe{width:100%;height:100%;border:0;display:block}
 
 /* TEAM */
 #team{background:url(bg-team.jpg) center/cover,#cbbba7}
@@ -100,7 +99,11 @@ h2{font-family:var(--outline);font-stretch:125%;font-weight:500;overflow-wrap:an
 <section id="top">
   <h1>Notre-Dame de Paris</h1>
   <p>by Ambra Castagnetti</p>
-  <div class="contacts">www.ambracastagnetti.com</div>
+  <div class="contacts">
+    <a href="mailto:ambracastagnetti.kos.studio@gmail.com">Mail</a>
+    <a href="https://www.instagram.com/ambra_castagnetti_kos/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.ambracastagnetti.com" target="_blank" rel="noopener">Website</a>
+  </div>
 </section>
 
 <section id="overview">
@@ -117,7 +120,10 @@ h2{font-family:var(--outline);font-stretch:125%;font-weight:500;overflow-wrap:an
   <div class="inner">
     <h2>Masks</h2>
     <div class="masks">
+      <figure class="m-a"><img src="masks-01.jpg" alt="Mask 01"></figure>
       <p class="m-t1">Sculptural masks and physical presence shaped around tension, posture, and space.</p>
+      <figure class="m-b"><img src="masks-02.jpg" alt="Mask 02"></figure>
+      <figure class="m-c"><img src="masks-03.jpg" alt="Mask 03"></figure>
     </div>
   </div>
   <a class="home" href="#top">↑ TOP</a>
@@ -129,8 +135,13 @@ h2{font-family:var(--outline);font-stretch:125%;font-weight:500;overflow-wrap:an
     <div class="sound-grid">
       <div class="sound-text">
         <p>Acoustic and spatial sound architecture designed in dialogue with the performance.</p>
+        <div class="listen">
+          <a href="https://open.spotify.com/album/1pL8AW04x75Cv3meyKfpUp" target="_blank" rel="noopener">Listen on Spotify</a>
+          <a href="https://ambracastagnettikos.bandcamp.com" target="_blank" rel="noopener">Listen on Bandcamp</a>
+          <a href="https://lunalias.bandcamp.com/" target="_blank" rel="noopener">Luna Lias</a>
+        </div>
       </div>
-      <div class="sound-photo"></div>
+      <div class="sound-photo"><img src="sound-photo.jpg" alt="Sound"></div>
     </div>
   </div>
   <a class="home" href="#top">↑ TOP</a>
@@ -151,6 +162,9 @@ h2{font-family:var(--outline);font-stretch:125%;font-weight:500;overflow-wrap:an
       <button type="button" id="prev">PREV</button>
       <span id="counter">1 / 4</span>
       <button type="button" id="next">NEXT</button>
+    </div>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/r6Tyy3DcJos" title="Notre-Dame de Paris video" allowfullscreen loading="lazy"></iframe>
     </div>
   </div>
   <a class="home" href="#top">↑ TOP</a>
@@ -175,11 +189,18 @@ if (gal && prev && next && counter) {
   const items = gal.children;
   let idx = 0;
   function update() {
-    counter.textContent = `${idx + 1} /${items.length}`;
+    counter.textContent = (idx + 1) + ' / ' + items.length;
     gal.scrollTo({ left: items[idx].offsetLeft, behavior: 'smooth' });
   }
   prev.addEventListener('click', () => { idx = Math.max(0, idx - 1); update(); });
   next.addEventListener('click', () => { idx = Math.min(items.length - 1, idx + 1); update(); });
+  gal.addEventListener('scroll', () => {
+    const i = Math.round(gal.scrollLeft / gal.clientWidth);
+    if (i !== idx && i >= 0 && i < items.length) {
+      idx = i;
+      counter.textContent = (idx + 1) + ' / ' + items.length;
+    }
+  });
 }
 </script>
 </body>
